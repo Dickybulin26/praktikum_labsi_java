@@ -7,6 +7,7 @@ Kumpulan tugas **Praktikum Laboratorium Sistem Informasi** (Universitas Gunadarm
 | Minggu ke-1 | Sistem Informasi Hewan | OOP: Encapsulation, Inheritance, Polymorphism |
 | Minggu ke-2 | Evaluasi Mahasiswa | Percabangan: if, if-else, if-else if-else, nested if, switch-case |
 | Minggu ke-3 | Pola Bangun | Perulangan: for, while, do-while (nested loop) |
+| Minggu ke-4 | Sistem Validasi Data Mahasiswa | Exception Handling: throw, try, catch, finally |
 
 **Identitas praktikan:** Dicky Asqaeliany Ibnul Hakim — NPM 20125258 — Kelas 2KB04 — Baris 1
 
@@ -27,17 +28,22 @@ praktikum_labsi_java/
 │   ├── result.png
 │   ├── screenshot_output.png
 │   └── LA_M1_LABSI_JAVA_20125258_DICKY_2KB04.pdf   (laporan akhir M-1)
-└── p2/              # Praktikum ke-2 — Evaluasi Mahasiswa (Percabangan)
-    ├── Materi_Java_2KB04_p2.pdf
-    ├── EvaluasiMahasiswa.java                     (program utama tugas)
-    ├── Main.java / MainScanner.java               (latihan materi)
-    └── LA_M2_LABSI_JAVA_20125258_DICKY_2KB04.pdf   (laporan akhir M-2)
-└── p3/              # Praktikum ke-3 — Pola Bangun (Perulangan)
-    ├── soal_LA_m3.jpeg
-    ├── soal_LP_m4.jpeg
-    ├── PolaBangun.java                            (program utama tugas)
-    ├── Main.java                                  (eksperimen nested loop)
-    └── LA_M3_LABSI_JAVA_20125258_DICKY_2KB04.pdf   (laporan akhir M-3)
+├── p2/              # Praktikum ke-2 — Evaluasi Mahasiswa (Percabangan)
+│   ├── Materi_Java_2KB04_p2.pdf
+│   ├── EvaluasiMahasiswa.java                     (program utama tugas)
+│   ├── Main.java / MainScanner.java               (latihan materi)
+│   └── LA_M2_LABSI_JAVA_20125258_DICKY_2KB04.pdf   (laporan akhir M-2)
+├── p3/              # Praktikum ke-3 — Pola Bangun (Perulangan)
+│   ├── soal_LA_m3.jpeg
+│   ├── soal_LP_m4.jpeg
+│   ├── PolaBangun.java                            (program utama tugas)
+│   ├── Main.java                                  (eksperimen nested loop)
+│   └── LA_M3_LABSI_JAVA_20125258_DICKY_2KB04.pdf   (laporan akhir M-3)
+└── p4/              # Praktikum ke-4 — Sistem Validasi Data Mahasiswa (Exception Handling)
+    ├── Java - Pert4_2KB04.pdf                     (materi pertemuan 4)
+    ├── ValidasiMahasiswa.java                     (program utama tugas)
+    ├── Main.java                                  (latihan try-catch, throw, finally)
+    └── LA_M4_LABSI_JAVA_20125258_DICKY_2KB04.docx  (laporan akhir M-4, format Word)
 ```
 
 ---
@@ -249,15 +255,78 @@ Piramida Terbalik:
 
 ---
 
+## P4 — Sistem Validasi Data Mahasiswa (Exception Handling)
+
+Program untuk memvalidasi data mahasiswa (nama dan umur) menggunakan **exception handling**: `throw` untuk melempar kesalahan, `try-catch` untuk menanganinya, dan `finally` untuk proses yang selalu dijalankan.
+
+### Konsep exception handling yang dipakai
+
+1. **`throw`** — method `validasiMahasiswa()` melempar `IllegalArgumentException` jika nama kosong atau umur kurang dari 17 tahun.
+2. **`try`** — membungkus proses validasi nama dan umur.
+3. **`catch`** — menangkap `IllegalArgumentException` lalu menampilkan pesan `Validasi gagal: ...` sesuai penyebabnya.
+4. **`finally`** — selalu dijalankan, baik data valid maupun tidak valid, untuk menampilkan `Proses validasi selesai.`.
+5. **Variabel dan parameter** — `nama` bertipe `String` dan `umur` bertipe `int` menjadi parameter method `validasiMahasiswa(String nama, int umur)`.
+
+### Penjelasan file
+
+- **ValidasiMahasiswa.java** — program utama tugas: method `validasiMahasiswa()` berisi validasi + `try-catch-finally`, lalu `main()` menguji tiga variasi data.
+- **Main.java** — latihan exception handling dari materi (try-catch, multiple catch, finally, throw, throws).
+
+### Cara compile & run
+
+```bash
+cd p4
+javac ValidasiMahasiswa.java
+java ValidasiMahasiswa
+```
+
+### Contoh output
+
+```text
+Data mahasiswa valid.
+Nama: Sekala
+Umur: 20 tahun
+Proses validasi selesai.
+
+Validasi gagal: Nama mahasiswa tidak boleh kosong!
+Proses validasi selesai.
+
+Validasi gagal: Umur mahasiswa minimal 17 tahun!
+Proses validasi selesai.
+```
+
+### Alur logika singkat
+
+1. `main()` memanggil `validasiMahasiswa()` tiga kali: data valid (`Sekala`, 20), nama kosong (`""`, 20), dan umur di bawah 17 (`Sekala`, 16).
+2. Di dalam `try`, nama diperiksa lebih dulu dengan `nama == null || nama.trim().isEmpty()`. Jika kosong, `throw new IllegalArgumentException("Nama mahasiswa tidak boleh kosong!")`.
+3. Jika nama lolos, umur diperiksa dengan `umur < 17`. Jika kurang, `throw new IllegalArgumentException("Umur mahasiswa minimal 17 tahun!")`.
+4. Jika kedua validasi lolos, program menampilkan `Data mahasiswa valid.`, lalu nama dan umur.
+5. Exception yang dilempar ditangkap `catch (IllegalArgumentException e)` dan ditampilkan sebagai `Validasi gagal: <pesan>`.
+6. Blok `finally` selalu menampilkan `Proses validasi selesai.` di setiap variasi.
+7. `System.out.println()` di antara pemanggilan memberi baris kosong agar hasil tiap variasi mudah dibaca.
+
+### Syarat lulus (wajib cek)
+
+- Variabel `nama` bertipe `String` dan `umur` bertipe `int`
+- Ada method `validasiMahasiswa()`
+- `throw` menghasilkan exception saat nama kosong atau umur kurang dari 17
+- Ada `try-catch` untuk menangani exception
+- Ada `finally` yang menampilkan `Proses validasi selesai.`
+- Data valid menampilkan nama dan umur
+- Minimal tiga variasi data (valid dan tidak valid) diuji
+
+---
+
 ## Laporan Akhir
 
-Laporan sudah final dalam bentuk PDF (sesuai format laboratorium):
+Laporan sudah final (M-1 s.d. M-3 dalam bentuk PDF, M-4 dalam bentuk Word):
 
 - `p1/LA_M1_LABSI_JAVA_20125258_DICKY_2KB04.pdf`
 - `p2/LA_M2_LABSI_JAVA_20125258_DICKY_2KB04.pdf`
 - `p3/LA_M3_LABSI_JAVA_20125258_DICKY_2KB04.pdf`
+- `p4/LA_M4_LABSI_JAVA_20125258_DICKY_2KB04.docx` (format Word)
 
-Isi laporan: tujuan praktikum, source code, hasil eksekusi (screenshot + output), penjelasan alur logika, dan kesimpulan.
+Isi laporan: tujuan praktikum, source code, hasil eksekusi (output), penjelasan alur logika, dan kesimpulan.
 
 ---
 
